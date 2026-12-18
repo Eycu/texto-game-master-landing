@@ -192,6 +192,24 @@ tabs.forEach((t,i)=>{t.addEventListener("click",()=>pick(i));t.addEventListener(
   render();
 })();
 
+/* ---------- suivi des vidéos (UTM) ---------- */
+(()=>{
+  const KEYS=["utm_source","utm_medium","utm_campaign","utm_content"];
+  let u={};try{u=JSON.parse(sessionStorage.getItem("utm")||"{}")}catch(e){}
+  const q=new URLSearchParams(location.search);let fresh=false;
+  KEYS.forEach(k=>{if(q.get(k)){u[k]=q.get(k).slice(0,60);fresh=true}});
+  if(fresh){try{sessionStorage.setItem("utm",JSON.stringify(u))}catch(e){}}
+  const vid=u.utm_content||"direct";
+  const ev=(name,data)=>{try{window.va&&window.va("event",{name,data})}catch(e){}};
+  ev("visit_video",{video:vid});
+  $$("[data-buy]").forEach(a=>{
+    try{const url=new URL(a.href);KEYS.forEach(k=>{if(u[k])url.searchParams.set(k,u[k])});a.href=url.toString()}catch(e){}
+    a.addEventListener("click",()=>ev("buy_click",{video:vid,place:a.closest("section,header,.sticky")?.id||a.closest(".sticky")&&"sticky"||"page"}));
+  });
+  let maxP=0;
+  addEventListener("scroll",()=>{const p=scrollY/(document.documentElement.scrollHeight-innerHeight);[.25,.5,.75,.95].forEach(m=>{if(p>=m&&maxP<m){maxP=m;ev("scroll_"+Math.round(m*100),{video:vid})}})},{passive:true});
+})();
+
 /* ---------- divers ---------- */
 const topbar=$("#topbar"),sticky=$("#sticky"),offer=$("#offre");
 function bars(){topbar.classList.toggle("solid",scrollY>40);sticky.classList.toggle("on",scrollY>innerHeight*.9)}
