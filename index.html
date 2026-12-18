@@ -9,7 +9,7 @@
 <meta property="og:title" content="Texto Game Master : écris le message qui donne envie de répondre">
 <meta property="og:description" content="21 techniques, des exemples et des simulations de conversations. 4 bonus inclus.">
 <meta property="og:image" content="assets/og.jpg">
-<meta name="theme-color" content="#17224C">
+<meta name="theme-color" content="#0B1128">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/display-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/body-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,125 +17,142 @@
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="#top">Nosimpszone</a>
-  <a class="btn btn-sm" href="https://nosimpszone.mychariow.shop/prd_u2t3y1" data-buy>Obtenir le guide</a>
+<header class="top" id="topbar">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>Nosimpszone</a>
+  <div class="top-r">
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Activer les sons de la démo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Son</span></button>
+    <a class="btn btn-sm" href="https://nosimpszone.mychariow.shop/prd_u2t3y1" data-buy>Obtenir le guide</a>
+  </div>
 </header>
 
 <main id="top">
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="hero">
+  <canvas class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>Apprends à écrire le message qui donne envie de répondre</h1>
-      <p class="lead">Texto Game Master est un guide de 21 techniques de séduction par message. Chaque technique vient avec des exemples et une simulation de conversation commentée : tu sais quoi écrire, et quoi ne pas envoyer.</p>
+      <h1><span class="ln"><span>Le message</span></span> <span class="ln"><span>qui donne envie</span></span> <span class="ln"><span>de répondre,</span></span> <span class="ln g"><span>ça s'apprend.</span></span></h1>
+      <p class="lead">Texto Game Master : 21 techniques de séduction par message. Chacune vient avec des exemples et une simulation WhatsApp commentée, pour que tu voies ce qui s'écrit, et pourquoi ça marche.</p>
       <div class="cta-row">
-        <a class="btn" href="https://nosimpszone.mychariow.shop/prd_u2t3y1" data-buy>Je veux le guide : 1&nbsp;999&nbsp;FCFA</a>
-        <a class="link-quiet" href="#sommaire">Voir le sommaire</a>
+        <a class="btn btn-lg" href="https://nosimpszone.mychariow.shop/prd_u2t3y1" data-buy>Je veux le guide · 1&nbsp;999&nbsp;FCFA</a>
+        <a class="link-quiet" href="#techniques">Voir les techniques en action</a>
       </div>
-      <p class="fine">Paiement sécurisé sur Chariow. Accès immédiat, guide à télécharger.</p>
+      <ul class="ticket"><li>Guide + 4 bonus</li><li>Accès immédiat</li><li>Mobile Money</li></ul>
     </div>
-
-    <div class="stage" aria-label="Exemple de conversation commentée">
-      <p class="chip">Technique n°6 : la devinette</p>
-      <div class="phone" id="phone">
-        <div class="phone-head">
-          <span class="back" aria-hidden="true">‹</span>
-          <span class="avatar" aria-hidden="true">K</span>
-          <span class="who"><strong>Kemi 💙</strong><small>en ligne</small></span>
+    <div class="stage" id="heroStage">
+      <p class="chip" id="heroChip" aria-live="polite">Technique n°1</p>
+      <div class="tilt" id="heroTilt">
+        <div class="phone" id="heroPhone">
+          <div class="screen">
+            <i class="notch"></i>
+            <div class="p-head"><span class="back" aria-hidden="true">‹</span><span class="avatar" aria-hidden="true">K</span><span class="who"><strong>Kemi 💙</strong><small>en ligne</small></span></div>
+            <div class="chat" aria-hidden="true"></div>
+            <div class="p-foot" aria-hidden="true"><span class="field"><span class="ft"></span><i class="caret"></i></span><span class="mic"></span></div>
+          </div>
         </div>
-        <div class="chat" id="chat" aria-live="off"></div>
-        <div class="phone-foot" aria-hidden="true"><span class="field">Message</span><span class="mic"></span></div>
+        <div class="toast" id="heroToast" aria-hidden="true"><b>Kemi 💙</b><span>nouveau message</span></div>
       </div>
-      <noscript><p class="fine">Active JavaScript pour voir la conversation animée.</p></noscript>
     </div>
+  </div>
+  <a class="scroll-cue" href="#techniques" aria-label="Défiler vers les techniques"><i></i></a>
+</section>
+
+<!-- BANDEAU -->
+<section class="strip" aria-label="Les 21 techniques en un coup d'oeil">
+  <div class="row r1"><div class="track"><span class="mq"><b>01</b>Le premier message qui sort du « Salut »</span><span class="mq"><b>02</b>La question qui appelle une vraie réponse</span><span class="mq"><b>03</b>Répondre à son statut ou à sa photo</span><span class="mq"><b>04</b>L'humour léger qui montre qui tu es</span><span class="mq"><b>05</b>Le compliment précis</span><span class="mq"><b>06</b>La devinette qui la fait jouer</span><span class="mq"><b>07</b>Deux vérités, un mensonge</span><span class="mq"><b>08</b>Le défi léger</span><span class="mq"><b>09</b>La mini-histoire en deux messages</span><span class="mq"><b>10</b>Le message vocal bien placé</span><span class="mq"><b>11</b>Le rythme de réponse</span><span class="mq"><b>01</b>Le premier message qui sort du « Salut »</span><span class="mq"><b>02</b>La question qui appelle une vraie réponse</span><span class="mq"><b>03</b>Répondre à son statut ou à sa photo</span><span class="mq"><b>04</b>L'humour léger qui montre qui tu es</span><span class="mq"><b>05</b>Le compliment précis</span><span class="mq"><b>06</b>La devinette qui la fait jouer</span><span class="mq"><b>07</b>Deux vérités, un mensonge</span><span class="mq"><b>08</b>Le défi léger</span><span class="mq"><b>09</b>La mini-histoire en deux messages</span><span class="mq"><b>10</b>Le message vocal bien placé</span><span class="mq"><b>11</b>Le rythme de réponse</span></div></div>
+  <div class="row r2"><div class="track"><span class="mq"><b>12</b>La taquinerie respectueuse</span><span class="mq"><b>13</b>Le sous-entendu léger</span><span class="mq"><b>14</b>Le message du soir</span><span class="mq"><b>15</b>Les projets imaginaires à deux</span><span class="mq"><b>16</b>Le message qui montre que tu as une vie</span><span class="mq"><b>17</b>Relancer une conversation qui s'éteint</span><span class="mq"><b>18</b>Réagir à un « vu » sans réponse</span><span class="mq"><b>19</b>Proposer un rendez-vous simple</span><span class="mq"><b>20</b>Accepter un refus avec classe</span><span class="mq"><b>21</b>Répondre quand elle te teste</span><span class="mq"><b>12</b>La taquinerie respectueuse</span><span class="mq"><b>13</b>Le sous-entendu léger</span><span class="mq"><b>14</b>Le message du soir</span><span class="mq"><b>15</b>Les projets imaginaires à deux</span><span class="mq"><b>16</b>Le message qui montre que tu as une vie</span><span class="mq"><b>17</b>Relancer une conversation qui s'éteint</span><span class="mq"><b>18</b>Réagir à un « vu » sans réponse</span><span class="mq"><b>19</b>Proposer un rendez-vous simple</span><span class="mq"><b>20</b>Accepter un refus avec classe</span><span class="mq"><b>21</b>Répondre quand elle te teste</span></div></div>
+</section>
+
+<!-- DEFILEMENT PIN -->
+<section class="show" id="techniques" aria-labelledby="showH">
+  <div class="show-in">
+    <div class="s-text">
+      <h2 id="showH" class="s-kicker">21 techniques. Fais défiler.</h2>
+      <p class="s-part" id="sPart">Partie 1 · Démarrer</p>
+      <div class="s-head"><span class="s-num" id="sNum">01</span><h3 class="s-title" id="sTitle">Le premier message qui sort du « Salut »</h3></div>
+      <p class="s-tip" id="sTip"></p>
+      <p class="s-hint" id="sHint">Chaque technique se joue sur le téléphone, comme dans le guide.</p>
+    </div>
+    <div class="s-phone">
+      <div class="phone" id="showPhone" style="--pw:320px">
+        <div class="screen">
+          <i class="notch"></i>
+          <div class="p-head"><span class="back" aria-hidden="true">‹</span><span class="avatar" aria-hidden="true">K</span><span class="who"><strong>Kemi 💙</strong><small>en ligne</small></span></div>
+          <div class="chat" aria-live="off"></div>
+          <div class="p-foot" aria-hidden="true"><span class="field"><span class="ft"></span><i class="caret"></i></span><span class="mic"></span></div>
+        </div>
+      </div>
+    </div>
+    <nav class="rail" id="rail" aria-label="Choisir une technique"><button type="button" class="" data-i="0" data-p="0" aria-label="Technique 1 : Le premier message qui sort du « Salut »" title="1. Le premier message qui sort du « Salut »"><i></i></button><button type="button" class="" data-i="1" data-p="0" aria-label="Technique 2 : La question qui appelle une vraie réponse" title="2. La question qui appelle une vraie réponse"><i></i></button><button type="button" class="" data-i="2" data-p="0" aria-label="Technique 3 : Répondre à son statut ou à sa photo" title="3. Répondre à son statut ou à sa photo"><i></i></button><button type="button" class="" data-i="3" data-p="0" aria-label="Technique 4 : L&#x27;humour léger qui montre qui tu es" title="4. L&#x27;humour léger qui montre qui tu es"><i></i></button><button type="button" class="" data-i="4" data-p="0" aria-label="Technique 5 : Le compliment précis" title="5. Le compliment précis"><i></i></button><button type="button" class="pgap" data-i="5" data-p="1" aria-label="Technique 6 : La devinette qui la fait jouer" title="6. La devinette qui la fait jouer"><i></i></button><button type="button" class="" data-i="6" data-p="1" aria-label="Technique 7 : Deux vérités, un mensonge" title="7. Deux vérités, un mensonge"><i></i></button><button type="button" class="" data-i="7" data-p="1" aria-label="Technique 8 : Le défi léger" title="8. Le défi léger"><i></i></button><button type="button" class="" data-i="8" data-p="1" aria-label="Technique 9 : La mini-histoire en deux messages" title="9. La mini-histoire en deux messages"><i></i></button><button type="button" class="" data-i="9" data-p="1" aria-label="Technique 10 : Le message vocal bien placé" title="10. Le message vocal bien placé"><i></i></button><button type="button" class="" data-i="10" data-p="1" aria-label="Technique 11 : Le rythme de réponse" title="11. Le rythme de réponse"><i></i></button><button type="button" class="pgap" data-i="11" data-p="2" aria-label="Technique 12 : La taquinerie respectueuse" title="12. La taquinerie respectueuse"><i></i></button><button type="button" class="" data-i="12" data-p="2" aria-label="Technique 13 : Le sous-entendu léger" title="13. Le sous-entendu léger"><i></i></button><button type="button" class="" data-i="13" data-p="2" aria-label="Technique 14 : Le message du soir" title="14. Le message du soir"><i></i></button><button type="button" class="" data-i="14" data-p="2" aria-label="Technique 15 : Les projets imaginaires à deux" title="15. Les projets imaginaires à deux"><i></i></button><button type="button" class="" data-i="15" data-p="2" aria-label="Technique 16 : Le message qui montre que tu as une vie" title="16. Le message qui montre que tu as une vie"><i></i></button><button type="button" class="pgap" data-i="16" data-p="3" aria-label="Technique 17 : Relancer une conversation qui s&#x27;éteint" title="17. Relancer une conversation qui s&#x27;éteint"><i></i></button><button type="button" class="" data-i="17" data-p="3" aria-label="Technique 18 : Réagir à un « vu » sans réponse" title="18. Réagir à un « vu » sans réponse"><i></i></button><button type="button" class="" data-i="18" data-p="3" aria-label="Technique 19 : Proposer un rendez-vous simple" title="19. Proposer un rendez-vous simple"><i></i></button><button type="button" class="" data-i="19" data-p="3" aria-label="Technique 20 : Accepter un refus avec classe" title="20. Accepter un refus avec classe"><i></i></button><button type="button" class="" data-i="20" data-p="3" aria-label="Technique 21 : Répondre quand elle te teste" title="21. Répondre quand elle te teste"><i></i></button></nav>
   </div>
 </section>
 
 <!-- PROBLEME -->
-<section class="paper problem">
-  <div class="wrap narrow">
-    <h2>Tu connais ce moment</h2>
-    <p class="big">Tu as son numéro. Tu fixes l'écran. Tu tapes « Salut, ça va ? » et tu effaces.</p>
-    <p class="big">Tu envoies quelque chose. Elle lit. Elle ne répond pas.</p>
-    <p class="big">Ou elle répond par un mot, et la conversation s'éteint en trois messages.</p>
-    <p class="body-l">Ce n'est pas un manque de charme. C'est un manque de méthode. Un message se construit : une accroche, un rythme, une question qui appelle une vraie réponse. Ce guide te donne ces constructions, simples à copier et à adapter à ta façon de parler.</p>
+<section class="paper problem" id="problem">
+  <div class="wrap two">
+    <div>
+      <h2>Tu connais ce moment</h2>
+      <p class="big">Tu as son numéro. Tu tapes « Salut, ça va ? » et tu effaces. Tu le renvoies. Elle lit. Elle ne répond pas.</p>
+      <p class="body-l">Ce n'est pas un manque de charme. C'est un manque de méthode : un message se construit. Une accroche, un rythme, une question qui appelle une vraie réponse. Le guide te donne ces constructions, une par une.</p>
+    </div>
+    <div class="ghost-chat" id="ghost" aria-hidden="true">
+      <div class="gm"><p>Salut, ça va ?</p><span class="gt">14:32 <i>✓✓</i></span></div>
+      <p class="gap">3 jours plus tard</p>
+      <div class="gm"><p>Tu es là ?</p><span class="gt">17:08 <i>✓✓</i></span></div>
+      <p class="seen">Vu, jamais répondu</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT CHAQUE TECHNIQUE EST FAITE -->
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>Chaque technique suit le même schéma</h2>
+    <p class="sub">Voici la technique n°6, telle que tu la trouves dans le guide.</p>
+    <div class="tabs" role="tablist" aria-label="Contenu d'une technique">
+      <button role="tab" aria-selected="true" aria-controls="tp1" id="tt1">Le principe</button>
+      <button role="tab" aria-selected="false" aria-controls="tp2" id="tt2" tabindex="-1">3 exemples</button>
+      <button role="tab" aria-selected="false" aria-controls="tp3" id="tt3" tabindex="-1">La simulation</button>
+      <button role="tab" aria-selected="false" aria-controls="tp4" id="tt4" tabindex="-1">L'erreur à éviter</button>
+    </div>
+    <div class="tabbody">
+      <div role="tabpanel" id="tp1" aria-labelledby="tt1">
+        <h3>La devinette qui la fait jouer</h3>
+        <p>Une devinette donne à l'autre une raison de répondre et à toi une raison d'écrire demain. Le jeu crée une habitude : elle revient pour savoir la suite. Tu n'as pas besoin d'être drôle, il suffit d'être joueur.</p>
+      </div>
+      <div role="tabpanel" id="tp2" aria-labelledby="tt2" hidden>
+        <ul class="ex">
+          <li>« Devinette : je suis plus fort quand on me partage, mais personne ne me voit. Qui suis-je ? »</li>
+          <li>« Je parie que tu ne devines pas ma boisson préférée. Tu as trois essais. »</li>
+          <li>« Je te donne la première lettre d'un plat : A. Tu as 30 secondes. »</li>
+        </ul>
+        <p class="small">Tu adaptes chaque phrase à ta façon de parler et à ce que tu sais d'elle.</p>
+      </div>
+      <div role="tabpanel" id="tp3" aria-labelledby="tt3" hidden>
+        <div class="phone small" id="tabPhone" style="--pw:300px">
+          <div class="screen"><i class="notch"></i>
+            <div class="p-head"><span class="back" aria-hidden="true">‹</span><span class="avatar" aria-hidden="true">K</span><span class="who"><strong>Kemi 💙</strong><small>en ligne</small></span></div>
+            <div class="chat"></div>
+            <div class="p-foot" aria-hidden="true"><span class="field"><span class="ft"></span></span><span class="mic"></span></div>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="tp4" aria-labelledby="tt4" hidden>
+        <p class="err">Une devinette trop difficile.</p>
+        <p>Si elle ne trouve pas en deux essais, elle abandonne et la conversation retombe. Une bonne devinette se résout vite, ou se laisse deviner par un mot sur toi. Donne toujours la réponse toi-même au troisième essai, avec le sourire.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- SOMMAIRE -->
-<section class="inside" id="sommaire">
+<section class="paper toc-sec" id="sommaire">
   <div class="wrap">
-    <h2>21 techniques, en 4 parties</h2>
-    <p class="sub">Chaque technique suit le même schéma : le principe, trois exemples à adapter, une simulation de conversation commentée message par message, et l'erreur à éviter.</p>
-
-    <div class="toc">
-      <article class="part">
-        <header><span class="pn">Partie 1</span><h3>Démarrer la conversation</h3><p>Le premier message, celui qui ne ressemble à aucun autre.</p></header>
-        <ol start="1">
-          <li>Le premier message qui sort du « Salut »</li>
-          <li>La question qui appelle une vraie réponse</li>
-          <li>Répondre à son statut ou à sa photo</li>
-          <li>L'humour léger qui montre qui tu es</li>
-          <li>Le compliment précis</li>
-        </ol>
-      </article>
-      <article class="part">
-        <header><span class="pn">Partie 2</span><h3>Garder son attention</h3><p>Rendre ta conversation plus intéressante que son téléphone.</p></header>
-        <ol start="6">
-          <li>La devinette qui la fait jouer</li>
-          <li>Deux vérités, un mensonge</li>
-          <li>Le défi léger</li>
-          <li>La mini-histoire en deux messages</li>
-          <li>Le message vocal bien placé</li>
-          <li>Le rythme de réponse</li>
-        </ol>
-      </article>
-      <article class="part">
-        <header><span class="pn">Partie 3</span><h3>Créer l'attirance</h3><p>Passer de « on discute » à « j'aime discuter avec lui ».</p></header>
-        <ol start="12">
-          <li>La taquinerie respectueuse</li>
-          <li>Le sous-entendu léger</li>
-          <li>Le message du soir</li>
-          <li>Les projets imaginaires à deux</li>
-          <li>Le message qui montre que tu as une vie</li>
-        </ol>
-      </article>
-      <article class="part">
-        <header><span class="pn">Partie 4</span><h3>Passer au réel</h3><p>Relancer, proposer un rendez-vous, encaisser un « non ».</p></header>
-        <ol start="17">
-          <li>Relancer une conversation qui s'éteint</li>
-          <li>Réagir à un « vu » sans réponse</li>
-          <li>Proposer un rendez-vous simple</li>
-          <li>Accepter un refus avec classe</li>
-          <li>Répondre quand elle te teste</li>
-        </ol>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- EXTRAIT -->
-<section class="paper sample">
-  <div class="wrap hero-grid">
-    <div class="sample-copy">
-      <h2>Chaque simulation est commentée</h2>
-      <p class="body-l">Tu ne reçois pas seulement des phrases. Tu vois la conversation complète, avec une note à côté de chaque message importante : pourquoi il fonctionne, ce qu'elle ressent, ce que tu peux changer pour que ça sonne comme toi.</p>
-      <p class="body-l">Voici un extrait de la technique 17 : relancer une conversation qui s'est éteinte depuis trois jours, sans reproche et sans « tu m'as oublié ? ».</p>
-    </div>
-    <div class="stage static">
-      <div class="phone small">
-        <div class="phone-head"><span class="back" aria-hidden="true">‹</span><span class="avatar" aria-hidden="true">K</span><span class="who"><strong>Kemi 💙</strong><small>en ligne</small></span></div>
-        <div class="chat chat-static">
-          <div class="msg out"><p>Question urgente : tu es plutôt team pizza ou team poulet braisé ?</p><time>18:02</time></div>
-          <div class="msg in"><p>😂 Pourquoi cette question ?</p><time>18:04</time></div>
-          <div class="msg out"><p>Parce que ta réponse décide de qui paie la prochaine fois que je te vois</p><time>18:04</time></div>
-          <div class="note"><b>Pourquoi ça marche</b> Pas de reproche pour le silence. Une question légère, facile à répondre, avec un enjeu qui fait sourire.</div>
-          <div class="msg in"><p>Poulet braisé, évidemment 😄</p><time>18:05</time></div>
-        </div>
-      </div>
-    </div>
+    <h2>Le sommaire complet</h2>
+    <p class="sub">Clique sur une technique pour la revoir sur le téléphone.</p>
+    <div class="toc"><article class="part"><header><span class="pn">Partie 1</span><h3>Démarrer</h3><p>Le premier message, celui qui ne ressemble à aucun autre.</p></header><ol start="1"><li><button type="button" data-i="0"><b>1</b>Le premier message qui sort du « Salut »</button></li><li><button type="button" data-i="1"><b>2</b>La question qui appelle une vraie réponse</button></li><li><button type="button" data-i="2"><b>3</b>Répondre à son statut ou à sa photo</button></li><li><button type="button" data-i="3"><b>4</b>L'humour léger qui montre qui tu es</button></li><li><button type="button" data-i="4"><b>5</b>Le compliment précis</button></li></ol></article><article class="part"><header><span class="pn">Partie 2</span><h3>Garder son attention</h3><p>Rendre ta conversation plus intéressante que son téléphone.</p></header><ol start="6"><li><button type="button" data-i="5"><b>6</b>La devinette qui la fait jouer</button></li><li><button type="button" data-i="6"><b>7</b>Deux vérités, un mensonge</button></li><li><button type="button" data-i="7"><b>8</b>Le défi léger</button></li><li><button type="button" data-i="8"><b>9</b>La mini-histoire en deux messages</button></li><li><button type="button" data-i="9"><b>10</b>Le message vocal bien placé</button></li><li><button type="button" data-i="10"><b>11</b>Le rythme de réponse</button></li></ol></article><article class="part"><header><span class="pn">Partie 3</span><h3>Créer l'attirance</h3><p>Passer de « on discute » à « j'aime discuter avec lui ».</p></header><ol start="12"><li><button type="button" data-i="11"><b>12</b>La taquinerie respectueuse</button></li><li><button type="button" data-i="12"><b>13</b>Le sous-entendu léger</button></li><li><button type="button" data-i="13"><b>14</b>Le message du soir</button></li><li><button type="button" data-i="14"><b>15</b>Les projets imaginaires à deux</button></li><li><button type="button" data-i="15"><b>16</b>Le message qui montre que tu as une vie</button></li></ol></article><article class="part"><header><span class="pn">Partie 4</span><h3>Passer au réel</h3><p>Relancer, proposer un rendez-vous, encaisser un « non ».</p></header><ol start="17"><li><button type="button" data-i="16"><b>17</b>Relancer une conversation qui s'éteint</button></li><li><button type="button" data-i="17"><b>18</b>Réagir à un « vu » sans réponse</button></li><li><button type="button" data-i="18"><b>19</b>Proposer un rendez-vous simple</button></li><li><button type="button" data-i="19"><b>20</b>Accepter un refus avec classe</button></li><li><button type="button" data-i="20"><b>21</b>Répondre quand elle te teste</button></li></ol></article></div>
   </div>
 </section>
 
@@ -143,82 +160,79 @@
 <section class="offer" id="offre">
   <div class="wrap offer-grid">
     <div class="offer-cover">
-      <img src="assets/cover.webp" width="760" height="760" alt="Couverture du guide Texto Game Master">
+      <div class="tilt" id="coverTilt"><img src="assets/cover.webp" width="760" height="760" alt="Couverture du guide Texto Game Master"></div>
     </div>
     <div class="offer-body">
       <h2>Ce que tu reçois pour 1&nbsp;999&nbsp;FCFA</h2>
-      <dl class="receipt">
-        <div><dt>Le guide Texto Game Master<span>21 techniques, exemples et simulations commentées</span></dt><dd>4&nbsp;900</dd></div>
-        <div><dt>50 phrases d'accroche à copier<span>Classées par situation : statut, photo, ancienne conversation</span></dt><dd>1&nbsp;500</dd></div>
-        <div><dt>20 messages pour relancer<span>Quand elle met du temps ou que ça s'éteint</span></dt><dd>1&nbsp;000</dd></div>
-        <div><dt>10 scripts pour proposer un rendez-vous<span>Simples, directs, faciles à dire oui</span></dt><dd>1&nbsp;000</dd></div>
-        <div><dt>La fiche des 10 erreurs qui tuent une conversation<span>Une page à relire avant d'envoyer</span></dt><dd>600</dd></div>
-      </dl>
-      <div class="sum">
-        <p class="was">Valeur indicative : <s>9&nbsp;000&nbsp;FCFA</s></p>
-        <p class="now">Ton prix : <strong>1&nbsp;999&nbsp;FCFA</strong></p>
+      <div class="ticket-card">
+        <dl class="receipt">
+          <div><dt>Le guide Texto Game Master<span>21 techniques, exemples et simulations commentées</span></dt><dd>4&nbsp;900</dd></div>
+          <div><dt>50 phrases d'accroche à copier<span>Classées par situation : statut, photo, ancienne conversation</span></dt><dd>1&nbsp;500</dd></div>
+          <div><dt>20 messages pour relancer<span>Quand elle met du temps ou que ça s'éteint</span></dt><dd>1&nbsp;000</dd></div>
+          <div><dt>10 scripts pour proposer un rendez-vous<span>Simples, directs, faciles à accepter</span></dt><dd>1&nbsp;000</dd></div>
+          <div><dt>La fiche des 10 erreurs qui tuent une conversation<span>Une page à relire avant d'envoyer</span></dt><dd>600</dd></div>
+        </dl>
+        <div class="sum">
+          <p class="was">Valeur indicative : <s>9&nbsp;000&nbsp;FCFA</s></p>
+          <p class="now">Ton prix <strong>1&nbsp;999&nbsp;FCFA</strong></p>
+        </div>
+        <a class="btn btn-lg btn-block" href="https://nosimpszone.mychariow.shop/prd_u2t3y1" data-buy>Je veux le guide et les 4 bonus</a>
+        <p class="fine">Paiement sécurisé sur Chariow. Tu télécharges tout après l'achat.</p>
       </div>
-      <a class="btn btn-lg" href="https://nosimpszone.mychariow.shop/prd_u2t3y1" data-buy>Je veux le guide et les 4 bonus</a>
-      <p class="fine">Paiement sécurisé sur Chariow. Tu télécharges tout après l'achat.</p>
     </div>
   </div>
 </section>
 
-<!-- RESPECT -->
-<section class="paper respect">
-  <div class="wrap narrow">
-    <h2>Séduire, sans manipuler</h2>
-    <p class="body-l">Ce guide ne t'apprend pas à forcer quelqu'un ni à jouer avec ses émotions. Il t'apprend à écrire des messages clairs, drôles et respectueux, qui donnent envie de répondre.</p>
-    <p class="body-l">Si elle ne répond pas, tu sais t'arrêter. Si elle dit non, tu sais le prendre. Les techniques 18 et 20 sont là pour ça : c'est aussi ça, avoir du charme.</p>
-  </div>
-</section>
-
-<!-- POUR QUI -->
-<section class="who-for">
-  <div class="wrap two">
-    <div>
-      <h2>Ce guide est pour toi si</h2>
-      <ul class="tick">
-        <li>Tu ne sais pas quoi répondre après « Salut ».</li>
-        <li>Tes conversations s'éteignent au bout de quelques messages.</li>
-        <li>Tu veux des phrases simples, à adapter à ta façon de parler.</li>
-      </ul>
+<!-- RESPECT / POUR QUI / AUTEUR -->
+<section class="paper trio">
+  <div class="wrap">
+    <div class="respect">
+      <h2>Séduire, sans manipuler</h2>
+      <p class="body-l">Le guide ne t'apprend pas à forcer quelqu'un ni à jouer avec ses émotions. Il t'apprend à écrire des messages clairs, drôles et respectueux. Si elle ne répond pas, tu sais t'arrêter. Si elle dit non, tu sais le prendre : les techniques 18 et 20 sont là pour ça.</p>
     </div>
-    <div>
-      <h2>Il n'est pas pour toi si</h2>
-      <ul class="cross">
-        <li>Tu cherches une formule magique qui marche sur tout le monde.</li>
-        <li>Tu veux insister auprès de quelqu'un qui a déjà dit non.</li>
-        <li>Tu ne comptes pas t'entraîner avec de vraies conversations.</li>
-      </ul>
+    <div class="two who-for">
+      <div>
+        <h3>Ce guide est pour toi si</h3>
+        <ul class="tick">
+          <li>Tu ne sais pas quoi répondre après « Salut ».</li>
+          <li>Tes conversations s'éteignent au bout de quelques messages.</li>
+          <li>Tu veux des phrases simples, à adapter à ta façon de parler.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Il n'est pas pour toi si</h3>
+        <ul class="cross">
+          <li>Tu cherches une formule magique qui marche sur tout le monde.</li>
+          <li>Tu veux insister auprès de quelqu'un qui a déjà dit non.</li>
+          <li>Tu ne comptes pas t'entraîner avec de vraies conversations.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="author">
+      <h3>Écrit par Nosimpszone</h3>
+      <p class="body-l">Nosimpszone est une communauté de plus de 175&nbsp;000 abonnés sur Facebook, TikTok, YouTube et Instagram, consacrée au développement personnel masculin : confiance en soi, discipline, relations. Les conversations du guide sont écrites en français, avec les situations que tu vis sur WhatsApp.</p>
     </div>
   </div>
 </section>
 
-<!-- AUTEUR -->
-<section class="paper author">
-  <div class="wrap narrow">
-    <h2>Écrit par Nosimpszone</h2>
-    <p class="body-l">Nosimpszone est une communauté de plus de 175&nbsp;000 abonnés sur Facebook, TikTok, YouTube et Instagram, consacrée au développement personnel masculin : confiance en soi, discipline, relations.</p>
-    <p class="body-l">Les conversations du guide sont écrites en français, avec le ton et les situations que tu vis au quotidien sur WhatsApp.</p>
-  </div>
-</section>
-
-<!-- FAQ -->
+<!-- QUESTIONS -->
 <section class="faq">
-  <div class="wrap narrow">
-    <h2>Questions fréquentes</h2>
-    <details><summary>Comment je reçois le guide ?</summary><p>Après le paiement, connecte-toi sur portal.chariow.com avec l'e-mail utilisé pour l'achat, ouvre « Mes achats », puis télécharge le guide et les bonus.</p></details>
-    <details><summary>Ça marche sur quelles applications ?</summary><p>WhatsApp, Instagram, Messenger, Snapchat ou SMS. Les exemples sont écrits pour WhatsApp, et les principes sont les mêmes partout.</p></details>
-    <details><summary>Je suis timide. Est-ce que c'est pour moi ?</summary><p>Oui. Les messages sont courts, faciles à adapter, et tu avances à ton rythme. Les simulations te montrent comment la conversation peut se dérouler avant que tu l'écrives toi-même.</p></details>
-    <details><summary>Que faire si elle ne répond pas ?</summary><p>La technique 18 explique comment réagir à un « vu » sans réponse, et la technique 20 comment accepter un refus avec classe.</p></details>
-    <details><summary>Comment je paie ?</summary><p>Le paiement se fait sur Chariow, avec les moyens proposés dans ton pays, Mobile Money en tête.</p></details>
-    <details><summary>J'ai un problème d'accès</summary><p>Écris-moi sur WhatsApp au +229 41 16 46 99. Je te réponds directement.</p></details>
+  <div class="wrap">
+    <h2>Les questions que tu te poses</h2>
+    <div class="qgrid">
+      <article><h3>Comment je reçois le guide ?</h3><p>Après le paiement, connecte-toi sur portal.chariow.com avec l'e-mail utilisé pour l'achat, ouvre « Mes achats », puis télécharge le guide et les bonus.</p></article>
+      <article><h3>Ça marche sur quelles applications ?</h3><p>WhatsApp, Instagram, Messenger, Snapchat ou SMS. Les exemples sont écrits pour WhatsApp, et les principes sont les mêmes partout.</p></article>
+      <article><h3>Je suis timide. C'est pour moi ?</h3><p>Oui. Les messages sont courts, faciles à adapter, et tu avances à ton rythme. Chaque simulation te montre comment la conversation peut se dérouler.</p></article>
+      <article><h3>Et si elle ne répond pas ?</h3><p>La technique 18 explique comment réagir à un « vu » sans réponse, et la technique 20 comment accepter un refus avec classe.</p></article>
+      <article><h3>Comment je paie ?</h3><p>Sur Chariow, avec les moyens proposés dans ton pays, Mobile Money en tête.</p></article>
+      <article><h3>J'ai un problème d'accès</h3><p>Écris-moi sur WhatsApp au +229 41 16 46 99. Je te réponds directement.</p></article>
+    </div>
   </div>
 </section>
 
 <!-- CTA FINAL -->
 <section class="final">
+  <canvas class="bg-canvas" aria-hidden="true"></canvas>
   <div class="wrap narrow">
     <h2>Ta prochaine conversation peut se passer autrement</h2>
     <p class="lead">21 techniques, 4 bonus, 1&nbsp;999&nbsp;FCFA.</p>
@@ -239,6 +253,7 @@
   <a class="btn btn-sm" href="https://nosimpszone.mychariow.shop/prd_u2t3y1" data-buy>Obtenir</a>
 </div>
 
+<script src="techniques.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
