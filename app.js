@@ -175,6 +175,23 @@ function pick(i){
 tabs.forEach((t,i)=>{t.addEventListener("click",()=>pick(i));t.addEventListener("keydown",e=>{
   const k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!k)return;e.preventDefault();const n=(i+k+tabs.length)%tabs.length;pick(n);tabs[n].focus()})});
 
+/* ---------- prix : FCFA ou euros selon le pays ---------- */
+(()=>{
+  const RATE=655.957;let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  let cur=/^Africa\//.test(tz)?"XOF":"EUR";
+  const nf=(n,d)=>n.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/[\u202f\u00a0 ]/g,"\u00a0");
+  function render(){
+    $$("[data-fcfa]").forEach(el=>{
+      const v=+el.dataset.fcfa;
+      if(cur==="XOF"){el.textContent=nf(v,0)+"\u00a0FCFA"}
+      else{const e=v/RATE;el.textContent=(v===4999?nf(e,2):nf(Math.round(e),0))+"\u00a0€"}
+    });
+    $("#curName").textContent=cur==="XOF"?"FCFA":"euros";$("#curOther").textContent=cur==="XOF"?"€":"FCFA";
+  }
+  $("#curBtn").addEventListener("click",()=>{cur=cur==="XOF"?"EUR":"XOF";render()});
+  render();
+})();
+
 /* ---------- divers ---------- */
 const topbar=$("#topbar"),sticky=$("#sticky"),offer=$("#offre");
 function bars(){topbar.classList.toggle("solid",scrollY>40);sticky.classList.toggle("on",scrollY>innerHeight*.9)}

@@ -284,3 +284,5 @@ footer{background:#070b1c;color:#ffffff99;padding:30px 0 110px;font-size:14px;te
   .ln>span{transform:none}
   .track{animation:none}
 }
+
+.cur button{text-decoration:underline;text-underline-offset:3px;font-weight:600}
